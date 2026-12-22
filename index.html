@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#4b1018">
+<title>Evergreen — A Christmas Snow Globe</title>
+<style>
+  :root{color-scheme:dark;--wine:#4b1018;--red:#781e28;--gold:#d9b66e;--cream:#f6e8cf}
+  *{box-sizing:border-box}
+  html,body{margin:0;min-height:100%;font-family:Georgia,"Times New Roman",serif}
+  body{
+    min-height:100vh;min-height:100svh;color:var(--cream);
+    background:
+      radial-gradient(ellipse at 50% 38%,rgba(154,54,49,.36),transparent 42%),
+      radial-gradient(ellipse at 50% 100%,#6b2024 0,#351017 58%,#210b12 100%);
+    overflow-x:hidden;
+  }
+  body:before{
+    content:"";position:fixed;inset:0;pointer-events:none;opacity:.18;
+    background-image:radial-gradient(#e8c98e .65px,transparent .8px);
+    background-size:22px 22px;mask-image:linear-gradient(transparent,#000 25%,#000 85%,transparent)
+  }
+  .page{width:min(100%,980px);margin:auto;padding:clamp(22px,5vw,52px) 18px 28px;text-align:center;position:relative}
+  .eyebrow{font:600 10px/1.4 system-ui,sans-serif;letter-spacing:.38em;text-transform:uppercase;color:#dfc18a}
+  h1{font-weight:400;font-size:clamp(34px,6vw,58px);line-height:1.05;margin:12px 0 9px;color:#fff0d7;text-shadow:0 3px 24px #e6b56a30}
+  .subtitle{font-size:clamp(13px,2vw,16px);color:#e1cbb0;margin:0 auto;letter-spacing:.035em}
+  .ornament{display:flex;align-items:center;justify-content:center;gap:12px;margin:18px auto 0;color:var(--gold);font-size:13px}
+  .ornament:before,.ornament:after{content:"";height:1px;width:58px;background:linear-gradient(90deg,transparent,#c9a45f)}
+  .ornament:after{transform:scaleX(-1)}
+  .stage{width:min(100%,680px);height:clamp(390px,66vw,590px);margin:2px auto 0;position:relative;touch-action:pan-y}
+  #globe{width:100%;height:100%;display:block;outline:none}
+  .hint{font:11px/1.5 system-ui,sans-serif;letter-spacing:.08em;color:#d7bda0;margin:-5px 0 0}
+  .hint span{color:#f3d69b}
+  .footer{margin:25px auto 0;display:flex;align-items:center;justify-content:center;gap:10px;color:#c9a984;font-size:12px;letter-spacing:.08em}
+  .footer:before,.footer:after{content:"✦";font-size:9px;color:#d9b66e}
+  @media(max-width:520px){.page{padding-top:30px}.stage{height:clamp(370px,112vw,490px);margin-top:8px}.subtitle{max-width:280px;line-height:1.5}.hint{font-size:10px}}
+  @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main class="page">
+  <div class="eyebrow">A little winter wonder</div>
+  <h1>Evergreen Wishes</h1>
+  <p class="subtitle">A timeless Christmas scene, wrapped in a world of snow.</p>
+  <div class="ornament" aria-hidden="true">❄</div>
+  <div class="stage"><canvas id="globe" aria-label="Interactive 3D Christmas snow globe. Drag to rotate the globe."></canvas></div>
+  <p class="hint"><span>DRAG</span> TO TURN &nbsp;·&nbsp; <span>SCROLL / PINCH</span> TO ZOOM</p>
+  <div class="footer">MAY YOUR SEASON BE BRIGHT</div>
+</main>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js';
+
+const canvas=document.querySelector('#globe');
+const scene=new THREE.Scene();
+scene.fog=new THREE.Fog(0x4b1018,8,17);
+const camera=new THREE.PerspectiveCamera(34,1,.1,100);
+camera.position.set(0,1.05,8.7);
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.22;
+
+scene.add(new THREE.HemisphereLight(0xffe9d1,0x283d37,2.0));
+const key=new THREE.DirectionalLight(0xffe5bd,3.2);key.position.set(-4,6,5);scene.add(key);
+const rim=new THREE.PointLight(0xb8d9e8,34,12);rim.position.set(3,2.5,-3);scene.add(rim);
+const warm=new THREE.PointLight(0xffb45e,18,8);warm.position.set(-2,-1,3);scene.add(warm);
+
+const globe=new THREE.Group();scene.add(globe);
+const goldMat=new THREE.MeshStandardMaterial({color:0xc69b50,metalness:.82,roughness:.25});
+const redMat=new THREE.MeshStandardMaterial({color:0x741b25,metalness:.48,roughness:.29});
+const darkRed=new THREE.MeshStandardMaterial({color:0x3c1119,metalness:.55,roughness:.3});
+const greenMat=new THREE.MeshStandardMaterial({color:0x174b39,roughness:.82});
+const snowMat=new THREE.MeshStandardMaterial({color:0xf7f0df,roughness:.9});
+const glassMat=new THREE.MeshPhysicalMaterial({color:0xffffff,metalness:0,roughness:.045,transmission:.96,thickness:.22,ior:1.32,transparent:true,opacity:.23,clearcoat:1,clearcoatRoughness:.04,side:THREE.FrontSide});
+
+function cylinder(r1,r2,h,mat,y,segments=96){
+ const m=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,segments),mat);m.position.y=y;globe.add(m);return m;
+}
+function torus(radius,tube,mat,y){
+ const m=new THREE.Mesh(new THREE.TorusGeometry(radius,tube,12,100),mat);m.rotation.x=Math.PI/2;m.position.y=y;globe.add(m);return m;
+}
+// Ornate, classic pedestal
+cylinder(1.42,1.52,.22,darkRed,-2.08);
+cylinder(1.34,1.43,.13,goldMat,-1.91);
+cylinder(1.29,1.35,.34,redMat,-1.68);
+cylinder(1.4,1.28,.12,goldMat,-1.45);
+cylinder(1.28,1.2,.12,darkRed,-1.34);
+torus(1.34,.035,goldMat,-1.83);torus(1.25,.025,goldMat,-1.52);
+for(let i=0;i<28;i++){
+ const a=i/28*Math.PI*2;
+ const bead=new THREE.Mesh(new THREE.SphereGeometry(.035,12,10),goldMat);
+ bead.position.set(Math.cos(a)*1.39,-2.08,Math.sin(a)*1.39);globe.add(bead);
+}
+// Small decorative snowflake motifs around the red base
+for(let i=0;i<12;i++){
+ const a=i/12*Math.PI*2;
+ const g=new THREE.Group();g.position.set(Math.cos(a)*1.305,-1.68,Math.sin(a)*1.305);g.lookAt(0,-1.68,0);
+ const motif=new THREE.Group();
+ for(let k=0;k<6;k++){const s=new THREE.Mesh(new THREE.BoxGeometry(.018,.23,.018),goldMat);s.rotation.z=k*Math.PI/3;motif.add(s)}
+ const dot=new THREE.Mesh(new THREE.SphereGeometry(.045,12,10),goldMat);motif.add(dot);g.add(motif);globe.add(g);
+}
+// Snowy ground inside the globe
+const ground=new THREE.Mesh(new THREE.SphereGeometry(1.79,64,32,0,Math.PI*2,0,Math.PI/2),snowMat);
+ground.scale.y=.23;ground.position.y=-1.23;globe.add(ground);
+const snowdrift=new THREE.Mesh(new THREE.SphereGeometry(1.45,48,24,0,Math.PI*2,0,Math.PI/2),new THREE.MeshStandardMaterial({color:0xe9e5d9,roughness:1}));
+snowdrift.scale.y=.16;snowdrift.position.set(0,-1.19,0);globe.add(snowdrift);
+
+// Layered evergreen tree
+const tree=new THREE.Group();tree.position.set(-.12,-1.19,0);globe.add(tree);
+const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.075,.1,.48,12),new THREE.MeshStandardMaterial({color:0x68442a,roughness:1}));trunk.position.y=.22;tree.add(trunk);
+for(let i=0;i<4;i++){
+ const radius=.72-i*.13,height=.9-i*.13;
+ const cone=new THREE.Mesh(new THREE.ConeGeometry(radius,height,48,1),new THREE.MeshStandardMaterial({color:i%2?0x1c5940:0x174a36,roughness:.88}));
+ cone.position.y=.52+i*.38;tree.add(cone);
+}
+const star=new THREE.Mesh(new THREE.OctahedronGeometry(.17,1),new THREE.MeshStandardMaterial({color:0xf8d47c,metalness:.72,roughness:.18,emissive:0x6b4210,emissiveIntensity:.45}));
+star.position.y=2.12;tree.add(star);
+const baubles=[];
+for(let i=0;i<24;i++){
+ const y=.48+(i%6)*.31,angle=i*2.399;
+ const radius=.64-(i%6)*.105;
+ const b=new THREE.Mesh(new THREE.SphereGeometry(.055+(i%3)*.012,16,12),i%3===0?goldMat:(i%3===1?new THREE.MeshStandardMaterial({color:0xa52b32,metalness:.45,roughness:.2}):new THREE.MeshStandardMaterial({color:0xe9dfc9,metalness:.25,roughness:.25})));
+ b.position.set(Math.cos(angle)*radius,y,Math.sin(angle)*radius);tree.add(b);baubles.push(b);
+}
+// Tiny wrapped presents
+function gift(x,z,color){
+ const box=new THREE.Mesh(new THREE.BoxGeometry(.34,.3,.3),new THREE.MeshStandardMaterial({color,roughness:.5}));box.position.set(x,-1.01,z);globe.add(box);
+ const ribbon=new THREE.Mesh(new THREE.BoxGeometry(.055,.31,.31),goldMat);ribbon.position.copy(box.position);globe.add(ribbon);
+ const cross=new THREE.Mesh(new THREE.BoxGeometry(.35,.055,.31),goldMat);cross.position.copy(box.position);globe.add(cross);
+}
+gift(.78,.18,0x8c2630);gift(-.72,.35,0x1c5540);gift(.46,-.55,0x6a351e);
+// A few fir trees in the snowy landscape
+for(const [x,z,s] of [[-.95,-.48,.55],[.98,-.35,.48],[.8,.62,.4]]){
+ const mini=new THREE.Group();mini.position.set(x,-1.18,z);mini.scale.setScalar(s);globe.add(mini);
+ const t=new THREE.Mesh(new THREE.CylinderGeometry(.045,.06,.28,8),new THREE.MeshStandardMaterial({color:0x65432a}));t.position.y=.14;mini.add(t);
+ for(let j=0;j<3;j++){const c=new THREE.Mesh(new THREE.ConeGeometry(.34-j*.055,.52,12),greenMat);c.position.y=.38+j*.25;mini.add(c)}
+}
+// Glass shell and polished gold rim
+const shell=new THREE.Mesh(new THREE.SphereGeometry(2.05,96,72),glassMat);shell.position.y=.12;globe.add(shell);
+torus(1.94,.045,goldMat,-1.19);
+torus(1.98,.018,new THREE.MeshStandardMaterial({color:0xffe8b2,metalness:.8,roughness:.18}),-1.15);
+// Snow particles stay inside the glass volume
+const count=850,positions=new Float32Array(count*3),velocities=[];
+for(let i=0;i<count;i++){
+ const r=Math.cbrt(Math.random())*1.78,theta=Math.random()*Math.PI*2,phi=Math.acos(2*Math.random()-1);
+ positions[i*3]=r*Math.sin(phi)*Math.cos(theta);
+ positions[i*3+1]=Math.max(-1.1,Math.min(1.85,r*Math.cos(phi)))-.05;
+ positions[i*3+2]=r*Math.sin(phi)*Math.sin(theta);
+ velocities.push(.35+Math.random()*.55);
+}
+const snowGeo=new THREE.BufferGeometry();snowGeo.setAttribute('position',new THREE.BufferAttribute(positions,3));
+const snow=new THREE.Points(snowGeo,new THREE.PointsMaterial({color:0xfff8e9,size:.035,sizeAttenuation:true,transparent:true,opacity:.92,depthWrite:false}));
+globe.add(snow);
+// A few larger, softly glowing flakes
+const flakes=[];
+for(let i=0;i<32;i++){
+ const f=new THREE.Mesh(new THREE.SphereGeometry(.025+Math.random()*.018,8,8),new THREE.MeshBasicMaterial({color:0xfff4dc}));
+ f.position.set((Math.random()-.5)*3.2,Math.random()*2.9-1.05,(Math.random()-.5)*3.2);globe.add(f);flakes.push(f);
+}
+
+const controls=new OrbitControls(camera,canvas);
+controls.enableDamping=true;controls.dampingFactor=.055;controls.enablePan=false;
+controls.minDistance=6.5;controls.maxDistance=11;controls.target.set(0,-.05,0);
+controls.autoRotate=true;controls.autoRotateSpeed=.7;
+let pointerDown=false;
+canvas.addEventListener('pointerdown',()=>{pointerDown=true;controls.autoRotate=false});
+canvas.addEventListener('pointerup',()=>{pointerDown=false});
+canvas.addEventListener('pointercancel',()=>{pointerDown=false});
+canvas.addEventListener('dblclick',()=>{controls.autoRotate=!controls.autoRotate});
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(reduced)controls.autoRotate=false;
+
+function resize(){
+ const w=canvas.clientWidth,h=canvas.clientHeight;
+ renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();
+}
+new ResizeObserver(resize).observe(canvas);resize();
+let last=0;
+function animate(t){
+ requestAnimationFrame(animate);
+ const dt=Math.min((t-last)/1000||.016,.04);last=t;
+ controls.update();
+ const p=snow.geometry.attributes.position.array;
+ for(let i=0;i<count;i++){
+  const k=i*3;p[k+1]-=velocities[i]*dt*.42;
+  p[k]+=(Math.sin(t*.0007+i)*.0008);
+  if(p[k+1]<-1.12){p[k+1]=1.82+Math.random()*.2;p[k]=((Math.random()-.5)*3.1);p[k+2]=((Math.random()-.5)*3.1)}
+  const rr=p[k]*p[k]+p[k+2]*p[k+2];
+  if(rr>3.15){p[k]*=.94;p[k+2]*=.94}
+ }
+ snow.geometry.attributes.position.needsUpdate=true;
+ flakes.forEach((f,i)=>{f.position.y-=dt*(.22+(i%5)*.06);f.position.x+=Math.sin(t*.0006+i)*dt*.08;if(f.position.y<-1.1){f.position.y=1.8;f.position.x=(Math.random()-.5)*3.1;f.position.z=(Math.random()-.5)*3.1}});
+ renderer.render(scene,camera);
+}
+requestAnimationFrame(animate);
+</script>
+</body>
+</html>
