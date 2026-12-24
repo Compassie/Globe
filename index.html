@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Christmas Snow Globe</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Christmas Dreams - Custom Snow Globe</title>
 
 <style>
 * { box-sizing: border-box; }
@@ -11,44 +11,41 @@
 body {
     margin: 0;
     min-height: 100vh;
-    overflow: hidden;
-    background:
-        radial-gradient(ellipse at 50% 35%, #8d2831 0%, #54151e 55%, #260b12 100%);
+    background: radial-gradient(ellipse at 50% 25%, #8d2831, #54151e 60%, #260b12);
     color: #f9e9c5;
     font-family: Georgia, serif;
 }
 
 .page {
-    height: 100vh;
+    min-height: 100vh;
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
-    padding: 15px;
+    padding: 28px 15px 45px;
     position: relative;
 }
 
 h1 {
     margin: 0 0 8px;
-    font-size: clamp(25px, 5vw, 43px);
+    font-size: clamp(27px, 5vw, 43px);
     font-weight: normal;
     letter-spacing: 3px;
     text-align: center;
     color: #f5d99a;
-    text-shadow: 0 2px 12px #e8ad5b66;
 }
 
 .subtitle {
-    font-size: 12px;
+    font-size: 11px;
     letter-spacing: 4px;
     color: #eacb9b;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
     text-align: center;
 }
 
 .stage {
-    width: min(90vw, 600px);
-    height: min(70vh, 600px);
+    width: min(94vw, 600px);
+    height: min(62vw, 520px);
+    min-height: 320px;
     position: relative;
 }
 
@@ -60,11 +57,11 @@ canvas {
 }
 
 .footer {
-    margin-top: 8px;
     font-size: 11px;
     letter-spacing: 2px;
     color: #e9c99a;
     text-align: center;
+    margin-bottom: 25px;
 }
 
 .decoration {
@@ -75,62 +72,227 @@ canvas {
     font-size: 22px;
 }
 
-.top-left { top: 25px; left: 25px; }
-.top-right { top: 25px; right: 25px; }
-.bottom-left { bottom: 25px; left: 25px; }
-.bottom-right { bottom: 25px; right: 25px; }
+.top-left { top: 20px; left: 20px; }
+.top-right { top: 20px; right: 20px; }
 
-#error-message {
-    display: none;
-    position: absolute;
-    inset: 15%;
-    padding: 20px;
-    background: #2b1018ee;
-    border: 1px solid #d9b66e;
-    border-radius: 14px;
-    color: #f6e8cf;
-    font: 14px/1.6 system-ui, sans-serif;
-    align-items: center;
-    justify-content: center;
+.upload-panel {
+    width: min(92vw, 540px);
+    padding: 24px;
+    border: 1px solid #b58b52;
+    border-radius: 16px;
+    background: rgba(35, 12, 17, .65);
+    box-shadow: 0 10px 35px #17060a55;
+}
+
+.upload-panel h2 {
     text-align: center;
-    z-index: 5;
+    font-size: 21px;
+    font-weight: normal;
+    color: #f4d89e;
+    margin: 0 0 8px;
+}
+
+.upload-description {
+    text-align: center;
+    color: #d9bd9c;
+    font: 13px/1.6 Arial, sans-serif;
+    margin-bottom: 20px;
+}
+
+.upload-box {
+    border: 1px dashed #c9a46b;
+    border-radius: 12px;
+    padding: 25px 15px;
+    text-align: center;
+    background: #ffffff08;
+}
+
+.upload-icon {
+    font-size: 35px;
+    margin-bottom: 10px;
+}
+
+.upload-box p {
+    font: 14px Arial, sans-serif;
+    color: #f0dfc7;
+    margin: 5px 0 15px;
+}
+
+input[type="file"] {
+    display: block;
+    width: 100%;
+    max-width: 300px;
+    margin: 0 auto;
+    color: #e9d6bd;
+    font: 13px Arial, sans-serif;
+}
+
+input[type="file"]::file-selector-button {
+    background: #d1aa70;
+    color: #35151a;
+    border: 0;
+    border-radius: 7px;
+    padding: 10px 14px;
+    margin-right: 10px;
+    cursor: pointer;
+}
+
+.model-name {
+    margin-top: 14px;
+    color: #e8c77f;
+    font: 13px Arial, sans-serif;
+    overflow-wrap: anywhere;
+}
+
+.button-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 18px;
+    flex-wrap: wrap;
+}
+
+button {
+    flex: 1;
+    min-width: 120px;
+    min-height: 44px;
+    border: 0;
+    border-radius: 8px;
+    padding: 12px 16px;
+    cursor: pointer;
+    font: 14px Arial, sans-serif;
+    transition: .2s;
+}
+
+.primary-button {
+    background: #d6b078;
+    color: #35151a;
+}
+
+.primary-button:hover {
+    background: #f0d19b;
+}
+
+.secondary-button {
+    background: #68232c;
+    color: #f8e8d0;
+    border: 1px solid #b58b52;
+}
+
+.secondary-button:hover {
+    background: #85313b;
+}
+
+button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+.status {
+    min-height: 22px;
+    margin-top: 15px;
+    text-align: center;
+    font: 13px/1.5 Arial, sans-serif;
+    color: #e9c99a;
+}
+
+.help-text {
+    font: 12px/1.6 Arial, sans-serif;
+    color: #c9a990;
+    margin-top: 15px;
+    text-align: center;
 }
 
 @media(max-width:600px) {
+    .page { padding-top: 35px; }
     .stage {
-        width: 96vw;
-        height: 65vh;
+        width: 100%;
+        height: 390px;
+        min-height: 0;
     }
-    h1 { letter-spacing: 2px; }
-    .subtitle { letter-spacing: 2px; }
+    .upload-panel { padding: 19px; }
 }
 </style>
 </head>
 
 <body>
+
 <div class="page">
 
     <div class="decoration top-left">✦</div>
     <div class="decoration top-right">❄</div>
-    <div class="decoration bottom-left">❄</div>
-    <div class="decoration bottom-right">✦</div>
 
     <h1>Christmas Dreams</h1>
     <div class="subtitle">A LITTLE WORLD OF WONDER</div>
 
     <div class="stage">
         <canvas id="globe"></canvas>
-        <div id="error-message">
-            The 3D snow globe could not start.
-            Please check your internet connection and try an updated browser.
-        </div>
     </div>
 
-    <div class="footer">✧ DRAG TO EXPLORE ✧</div>
+    <div class="footer">✧ DRAG TO ROTATE THE GLOBE ✧</div>
+
+    <section class="upload-panel">
+
+        <h2>Create Your Own Snow Globe</h2>
+
+        <div class="upload-description">
+            Bring your own 3D creation into this little Christmas world.
+        </div>
+
+        <div class="upload-box">
+
+            <div class="upload-icon">❄️</div>
+
+            <p>Choose a 3D model from your device</p>
+
+            <input
+                type="file"
+                id="modelInput"
+                accept=".glb,model/gltf-binary"
+            >
+
+            <div class="model-name" id="modelName">
+                No model selected
+            </div>
+
+        </div>
+
+        <div class="button-row">
+
+            <button
+                class="primary-button"
+                id="addModel"
+                disabled
+            >
+                Add to My Globe
+            </button>
+
+            <button
+                class="secondary-button"
+                id="removeModel"
+                disabled
+            >
+                Remove Model
+            </button>
+
+        </div>
+
+        <div class="status" id="status" aria-live="polite">
+            Upload a GLB model to get started.
+        </div>
+
+        <div class="help-text">
+            Supported format: .GLB<br>
+            Your model is processed in your browser and is not uploaded to a server.
+        </div>
+
+    </section>
+
 </div>
 
 <script type="module">
+
 async function startGlobe() {
+
 try {
 
 const THREE = await import(
@@ -141,14 +303,21 @@ const { OrbitControls } = await import(
     'https://esm.sh/three@0.160.0/examples/jsm/controls/OrbitControls.js'
 );
 
+const { GLTFLoader } = await import(
+    'https://esm.sh/three@0.160.0/examples/jsm/loaders/GLTFLoader.js'
+);
+
+// =====================================
+// SCENE
+// =====================================
+
 const canvas = document.getElementById('globe');
 
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x54151e);
 
 const camera = new THREE.PerspectiveCamera(
     38,
-    canvas.clientWidth / canvas.clientHeight,
+    1,
     0.1,
     100
 );
@@ -156,83 +325,113 @@ const camera = new THREE.PerspectiveCamera(
 camera.position.set(0, 1.2, 8);
 
 const renderer = new THREE.WebGLRenderer({
-    canvas: canvas,
+    canvas,
     antialias: true,
     alpha: true
 });
 
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setPixelRatio(
+    Math.min(window.devicePixelRatio, 2)
+);
+
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 
-const controls = new OrbitControls(camera, renderer.domElement);
+const controls = new OrbitControls(
+    camera,
+    renderer.domElement
+);
+
 controls.enableDamping = true;
 controls.dampingFactor = 0.05;
 controls.minDistance = 5;
 controls.maxDistance = 11;
 controls.autoRotate = true;
 controls.autoRotateSpeed = 0.6;
-controls.target.set(0, 0.3, 0);
+controls.target.set(0, 0.2, 0);
 
-// Lighting
-scene.add(new THREE.AmbientLight(0xffffff, 1.1));
+// =====================================
+// LIGHTING
+// =====================================
 
-const warmLight = new THREE.PointLight(0xffd18a, 65);
+scene.add(
+    new THREE.AmbientLight(0xffffff, 1.1)
+);
+
+const warmLight = new THREE.PointLight(
+    0xffd18a, 65
+);
+
 warmLight.position.set(-3, 4, 4);
 scene.add(warmLight);
 
-const frontLight = new THREE.PointLight(0xffffff, 35);
+const frontLight = new THREE.PointLight(
+    0xffffff, 35
+);
+
 frontLight.position.set(3, 2, 5);
 scene.add(frontLight);
 
-// Globe group
+// =====================================
+// GLOBE
+// =====================================
+
 const globe = new THREE.Group();
 scene.add(globe);
 
 // Glass sphere
-const glassGeometry = new THREE.SphereGeometry(2.15, 64, 64);
 
-const glassMaterial = new THREE.MeshPhysicalMaterial({
-    color: 0xffffff,
-    metalness: 0,
-    roughness: 0.04,
-    transmission: 0.96,
-    thickness: 0.5,
-    transparent: true,
-    opacity: 0.28,
-    clearcoat: 1,
-    clearcoatRoughness: 0.03,
-    side: THREE.DoubleSide
-});
+const glass = new THREE.Mesh(
+    new THREE.SphereGeometry(2.15, 64, 64),
+    new THREE.MeshPhysicalMaterial({
+        color: 0xffffff,
+        metalness: 0,
+        roughness: 0.04,
+        transmission: 0.96,
+        thickness: 0.5,
+        transparent: true,
+        opacity: 0.28,
+        clearcoat: 1,
+        clearcoatRoughness: 0.03,
+        side: THREE.DoubleSide
+    })
+);
 
-const glass = new THREE.Mesh(glassGeometry, glassMaterial);
 glass.position.y = 0.55;
 globe.add(glass);
 
 // Snow ground
-const groundGeometry = new THREE.SphereGeometry(
-    1.95, 48, 32, 0, Math.PI * 2, 0, Math.PI / 2.8
+
+const ground = new THREE.Mesh(
+    new THREE.SphereGeometry(
+        1.95, 48, 32, 0, Math.PI * 2, 0, Math.PI / 2.8
+    ),
+    new THREE.MeshStandardMaterial({
+        color: 0xf5f0df,
+        roughness: 1
+    })
 );
 
-const groundMaterial = new THREE.MeshStandardMaterial({
-    color: 0xf5f0df,
-    roughness: 1
-});
-
-const ground = new THREE.Mesh(groundGeometry, groundMaterial);
 ground.rotation.x = Math.PI;
 ground.position.y = -0.55;
 globe.add(ground);
 
-// Tree
+// =====================================
+// CHRISTMAS TREES
+// =====================================
+
 function makeTree(x, z, scale = 1) {
 
     const tree = new THREE.Group();
 
     const trunk = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.09, 0.12, 0.45, 8),
-        new THREE.MeshStandardMaterial({ color: 0x65402a })
+        new THREE.CylinderGeometry(
+            0.09, 0.12, 0.45, 8
+        ),
+        new THREE.MeshStandardMaterial({
+            color: 0x65402a
+        })
     );
 
     trunk.position.y = 0.05;
@@ -260,20 +459,19 @@ function makeTree(x, z, scale = 1) {
     tree.scale.setScalar(scale);
 
     globe.add(tree);
-
-    return tree;
 }
 
 makeTree(-0.9, 0, 0.85);
 makeTree(0.85, -0.2, 0.65);
 
-// Christmas tree ornaments
+// Tree ornaments
+
 function addOrnament(x, y, z, color) {
 
     const ornament = new THREE.Mesh(
         new THREE.SphereGeometry(0.09, 16, 16),
         new THREE.MeshStandardMaterial({
-            color: color,
+            color,
             metalness: 0.65,
             roughness: 0.2
         })
@@ -303,22 +501,34 @@ for (let i = 0; i < 18; i++) {
     );
 }
 
-// Gifts
+// =====================================
+// CHRISTMAS GIFTS
+// =====================================
+
 function makeGift(x, z, color, size) {
 
     const box = new THREE.Mesh(
         new THREE.BoxGeometry(size, size, size),
         new THREE.MeshStandardMaterial({
-            color: color,
+            color,
             roughness: 0.5
         })
     );
 
-    box.position.set(x, -0.32 + size / 2, z);
+    box.position.set(
+        x,
+        -0.32 + size / 2,
+        z
+    );
+
     globe.add(box);
 
     const ribbon = new THREE.Mesh(
-        new THREE.BoxGeometry(size * 0.16, size * 1.02, size * 1.02),
+        new THREE.BoxGeometry(
+            size * 0.16,
+            size * 1.02,
+            size * 1.02
+        ),
         new THREE.MeshStandardMaterial({
             color: 0xf2d38b,
             metalness: 0.5
@@ -333,7 +543,10 @@ makeGift(0.3, 0.65, 0x9d2630, 0.45);
 makeGift(-0.25, 0.85, 0x24603c, 0.35);
 makeGift(0.8, 0.6, 0x8b6038, 0.3);
 
-// Decorative stars
+// =====================================
+// STARS
+// =====================================
+
 for (let i = 0; i < 25; i++) {
 
     const star = new THREE.Mesh(
@@ -352,18 +565,32 @@ for (let i = 0; i < 25; i++) {
     globe.add(star);
 }
 
-// Snow particles
+// =====================================
+// SNOW
+// =====================================
+
 const snowCount = 700;
-const snowPositions = new Float32Array(snowCount * 3);
+
+const snowPositions = new Float32Array(
+    snowCount * 3
+);
+
 const snowSpeeds = [];
 
 for (let i = 0; i < snowCount; i++) {
 
-    snowPositions[i * 3] = (Math.random() - 0.5) * 3.5;
-    snowPositions[i * 3 + 1] = Math.random() * 3.5 - 0.5;
-    snowPositions[i * 3 + 2] = (Math.random() - 0.5) * 3.5;
+    snowPositions[i * 3] =
+        (Math.random() - 0.5) * 3.5;
 
-    snowSpeeds.push(0.005 + Math.random() * 0.015);
+    snowPositions[i * 3 + 1] =
+        Math.random() * 3.5 - 0.5;
+
+    snowPositions[i * 3 + 2] =
+        (Math.random() - 0.5) * 3.5;
+
+    snowSpeeds.push(
+        0.005 + Math.random() * 0.015
+    );
 }
 
 const snowGeometry = new THREE.BufferGeometry();
@@ -381,23 +608,38 @@ const snowMaterial = new THREE.PointsMaterial({
     sizeAttenuation: true
 });
 
-const snow = new THREE.Points(snowGeometry, snowMaterial);
+const snow = new THREE.Points(
+    snowGeometry,
+    snowMaterial
+);
+
 globe.add(snow);
 
-// Pedestal
-const pedestalMaterial = new THREE.MeshStandardMaterial({
-    color: 0x851d2b,
-    metalness: 0.45,
-    roughness: 0.3
-});
+// =====================================
+// PEDESTAL
+// =====================================
 
-const goldMaterial = new THREE.MeshStandardMaterial({
-    color: 0xd5aa52,
-    metalness: 0.8,
-    roughness: 0.22
-});
+const pedestalMaterial =
+    new THREE.MeshStandardMaterial({
+        color: 0x851d2b,
+        metalness: 0.45,
+        roughness: 0.3
+    });
 
-function cylinder(radiusTop, radiusBottom, height, material, y) {
+const goldMaterial =
+    new THREE.MeshStandardMaterial({
+        color: 0xd5aa52,
+        metalness: 0.8,
+        roughness: 0.22
+    });
+
+function cylinder(
+    radiusTop,
+    radiusBottom,
+    height,
+    material,
+    y
+) {
 
     const mesh = new THREE.Mesh(
         new THREE.CylinderGeometry(
@@ -418,7 +660,6 @@ cylinder(1.25, 1.25, 0.08, goldMaterial, -1.96);
 cylinder(1.08, 1.15, 0.2, goldMaterial, -2.1);
 cylinder(1.12, 1.12, 0.12, pedestalMaterial, -2.25);
 
-// Base decorative band
 const band = new THREE.Mesh(
     new THREE.TorusGeometry(1.2, 0.035, 8, 64),
     goldMaterial
@@ -428,12 +669,278 @@ band.rotation.x = Math.PI / 2;
 band.position.y = -1.85;
 globe.add(band);
 
-// Snowfall animation
+// =====================================
+// 3D MODEL UPLOAD SYSTEM
+// =====================================
+
+const loader = new GLTFLoader();
+
+let selectedFile = null;
+let uploadedModel = null;
+let modelURL = null;
+
+const modelInput =
+    document.getElementById('modelInput');
+
+const addButton =
+    document.getElementById('addModel');
+
+const removeButton =
+    document.getElementById('removeModel');
+
+const modelName =
+    document.getElementById('modelName');
+
+const status =
+    document.getElementById('status');
+
+// Select a model
+
+modelInput.addEventListener('change', (event) => {
+
+    const file = event.target.files[0];
+
+    if (!file) return;
+
+    if (!file.name.toLowerCase().endsWith('.glb')) {
+
+        status.textContent =
+            'Please choose a valid .GLB file.';
+
+        selectedFile = null;
+        addButton.disabled = true;
+        return;
+    }
+
+    if (file.size > 50 * 1024 * 1024) {
+
+        status.textContent =
+            'Please choose a model smaller than 50 MB.';
+
+        selectedFile = null;
+        addButton.disabled = true;
+        return;
+    }
+
+    selectedFile = file;
+
+    modelName.textContent = file.name;
+
+    status.textContent =
+        'Model selected! Ready to add to your globe.';
+
+    addButton.disabled = false;
+});
+
+// Remove an existing model
+
+function removeUploadedModel() {
+
+    if (!uploadedModel) return;
+
+    globe.remove(uploadedModel);
+
+    uploadedModel.traverse((object) => {
+
+        if (object.isMesh) {
+
+            if (object.geometry) {
+                object.geometry.dispose();
+            }
+
+            if (Array.isArray(object.material)) {
+
+                object.material.forEach(material => {
+                    material.dispose();
+                });
+
+            } else if (object.material) {
+
+                object.material.dispose();
+            }
+        }
+    });
+
+    uploadedModel = null;
+
+    if (modelURL) {
+        URL.revokeObjectURL(modelURL);
+        modelURL = null;
+    }
+
+    removeButton.disabled = true;
+
+    status.textContent =
+        'Your model has been removed.';
+}
+
+// Add model to globe
+
+addButton.addEventListener('click', () => {
+
+    if (!selectedFile) return;
+
+    addButton.disabled = true;
+
+    status.textContent =
+        'Loading your 3D model...';
+
+    if (uploadedModel) {
+        removeUploadedModel();
+    }
+
+    modelURL = URL.createObjectURL(selectedFile);
+
+    loader.load(
+        modelURL,
+
+        (gltf) => {
+
+            const model = gltf.scene;
+
+            // Calculate model dimensions
+
+            const box = new THREE.Box3().setFromObject(model);
+
+            const size = new THREE.Vector3();
+
+            box.getSize(size);
+
+            const center = new THREE.Vector3();
+
+            box.getCenter(center);
+
+            const maxDimension = Math.max(
+                size.x,
+                size.y,
+                size.z
+            );
+
+            if (!Number.isFinite(maxDimension) ||
+                maxDimension <= 0) {
+
+                status.textContent =
+                    'This model has invalid dimensions.';
+
+                addButton.disabled = false;
+                URL.revokeObjectURL(modelURL);
+                modelURL = null;
+                return;
+            }
+
+            // Automatically scale model to fit
+
+            const targetSize = 1.45;
+
+            const scale = targetSize / maxDimension;
+
+            model.scale.setScalar(scale);
+
+            // Center model
+
+            model.position.set(
+                -center.x * scale,
+                -0.25 - center.y * scale,
+                -center.z * scale
+            );
+
+            // Improve model lighting
+
+            model.traverse((object) => {
+
+                if (object.isMesh) {
+
+                    object.castShadow = true;
+                    object.receiveShadow = true;
+
+                    if (object.material) {
+                        object.material.needsUpdate = true;
+                    }
+                }
+            });
+
+            // Add to the snow globe
+
+            globe.add(model);
+
+            uploadedModel = model;
+
+            removeButton.disabled = false;
+
+            status.textContent =
+                'Success! Your 3D creation is now inside the globe.';
+
+            addButton.disabled = false;
+
+            // Release the temporary URL after loading.
+            URL.revokeObjectURL(modelURL);
+            modelURL = null;
+        },
+
+        undefined,
+
+        (error) => {
+
+            console.error(
+                'Model loading error:',
+                error
+            );
+
+            status.textContent =
+                'Could not load this model. Please try another GLB file.';
+
+            addButton.disabled = false;
+
+            if (modelURL) {
+                URL.revokeObjectURL(modelURL);
+                modelURL = null;
+            }
+        }
+    );
+});
+
+removeButton.addEventListener(
+    'click',
+    removeUploadedModel
+);
+
+// =====================================
+// RESIZE
+// =====================================
+
+function resize() {
+
+    const width = canvas.clientWidth;
+    const height = canvas.clientHeight;
+
+    if (!width || !height) return;
+
+    camera.aspect = width / height;
+
+    camera.updateProjectionMatrix();
+
+    renderer.setSize(width, height, false);
+}
+
+if ('ResizeObserver' in window) {
+
+    new ResizeObserver(resize).observe(canvas);
+}
+
+window.addEventListener('resize', resize);
+
+resize();
+
+// =====================================
+// ANIMATION
+// =====================================
+
 function animate() {
 
     requestAnimationFrame(animate);
 
-    const positions = snowGeometry.attributes.position.array;
+    const positions =
+        snowGeometry.attributes.position.array;
 
     for (let i = 0; i < snowCount; i++) {
 
@@ -444,6 +951,7 @@ function animate() {
         ) * 0.001;
 
         if (positions[i * 3 + 1] < -0.5) {
+
             positions[i * 3 + 1] = 3;
         }
     }
@@ -451,40 +959,27 @@ function animate() {
     snowGeometry.attributes.position.needsUpdate = true;
 
     controls.update();
+
     renderer.render(scene, camera);
 }
-
-function resize() {
-
-    const width = canvas.clientWidth;
-    const height = canvas.clientHeight;
-
-    if (!width || !height) return;
-
-    camera.aspect = width / height;
-    camera.updateProjectionMatrix();
-
-    renderer.setSize(width, height, false);
-}
-
-if ('ResizeObserver' in window) {
-    new ResizeObserver(resize).observe(canvas);
-}
-
-window.addEventListener('resize', resize);
-resize();
 
 animate();
 
 } catch (error) {
 
-    console.error('Snow globe error:', error);
+    console.error(
+        'Christmas globe initialization error:',
+        error
+    );
 
-    document.getElementById('error-message').style.display = 'flex';
+    document.getElementById('status').textContent =
+        'The 3D globe could not start. Please check your internet connection or browser support.';
 }
+
 }
 
 startGlobe();
+
 </script>
 
 </body>
